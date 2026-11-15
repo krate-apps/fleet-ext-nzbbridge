@@ -493,7 +493,8 @@ func publicSettings(st settings) map[string]any {
 		"gatewayId":        st.GatewayID,
 		"startOnAdd":       st.StartOnAdd,
 		"dryRun":           st.DryRun,
-		"hookPath":         "/api/v1/hooks/org.fleet.nzbbridge/" + st.WebhookToken,
+		"hookPath":         "/api/v1/hooks/org.fleet.nzbbridge",
+		"hookAuthHint":     "Send Authorization: Bearer <webhookToken> or X-Api-Key: <webhookToken>",
 	}
 }
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # NZBGet extension / notification script → Fleet NZB Bridge webhook.
 # Set in NZBGet (ScriptDir) and configure:
-#   FLEET_HOOK_URL  e.g. http://127.0.0.1:8080/api/v1/hooks/org.fleet.nzbbridge/<token>
+#   FLEET_HOOK_URL    e.g. http://127.0.0.1:8080/api/v1/hooks/org.fleet.nzbbridge
+#   FLEET_HOOK_TOKEN  webhook token (sent as Authorization: Bearer)
 #
 # NZBGet exports NZBPP_* / NZBNP_* style variables depending on event.
 # This script handles post-process (NZBPP_DIRECTORY) and falls back to NZBNA_DIRECTORY.
@@ -9,8 +10,13 @@
 set -euo pipefail
 
 FLEET_HOOK_URL="${FLEET_HOOK_URL:-}"
+FLEET_HOOK_TOKEN="${FLEET_HOOK_TOKEN:-}"
 if [[ -z "${FLEET_HOOK_URL}" ]]; then
   echo "FLEET_HOOK_URL is required" >&2
+  exit 1
+fi
+if [[ -z "${FLEET_HOOK_TOKEN}" ]]; then
+  echo "FLEET_HOOK_TOKEN is required" >&2
   exit 1
 fi
 
@@ -35,5 +41,6 @@ PAYLOAD=$(printf '%s' "{
 
 curl -fsS -X POST \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer ${FLEET_HOOK_TOKEN}" \
   -d "${PAYLOAD}" \
   "${FLEET_HOOK_URL}"

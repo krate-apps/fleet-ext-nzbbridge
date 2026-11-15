@@ -46,16 +46,24 @@
         },
         {
           "name": "webhookToken",
-          "label": "Webhook token (path secret)",
+          "label": "Webhook token",
           "kind": "text",
           "placeholder": "secret-token",
+          "help": "Send as Authorization: Bearer or X-Api-Key on POST /api/v1/hooks/org.fleet.nzbbridge.",
           "advanced": true
         },
         {
           "name": "hookPath",
-          "label": "Hook path (read-only hint after save)",
+          "label": "Hook URL path (read-only after save)",
           "kind": "text",
-          "placeholder": "/api/v1/hooks/org.fleet.nzbbridge/…",
+          "placeholder": "/api/v1/hooks/org.fleet.nzbbridge",
+          "help": "Does not include the secret — authenticate with the token header.",
+          "advanced": true
+        },
+        {
+          "name": "hookAuthHint",
+          "label": "Auth header hint (read-only after save)",
+          "kind": "text",
           "advanced": true
         },
         {
