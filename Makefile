@@ -1,4 +1,4 @@
-.PHONY: build test pack
+.PHONY: build test pack docs-config
 build:
 	mkdir -p bin
 	go build -trimpath -o bin/nzbbridge-worker ./cmd/nzbbridge-worker
@@ -8,3 +8,6 @@ test:
 
 pack:
 	bash scripts/pack.sh dist
+
+docs-config:
+	python3 scripts/gen-readme-config.py .
