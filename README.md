@@ -1,4 +1,4 @@
-<h1 align="center">NZB Bridge</h1>
+<h1 align="center">NZB to Torrent</h1>
 
 <p align="center">
   <strong>Turn SABnzbd/NZBGet completed downloads into torrents and enqueue them via Fleet intake.</strong>
@@ -23,7 +23,7 @@
 
 ---
 
-<p align="center"><code>org.fleet.nzbbridge</code> · official Fleet extension · SDK worker package</p>
+<p align="center"><code>org.fleet.nzb2torrent</code> · official Fleet extension · SDK worker package</p>
 
 
 <!-- fleet-config:start -->
@@ -39,8 +39,8 @@ Bridge SABnzbd/NZBGet completions into Fleet intake via path-guarded mktorrent.
 
 | Parameter | Type | Required | Notes |
 | --- | --- | --- | --- |
-| Webhook token (`webhookToken`) | text | no | Send as Authorization: Bearer or X-Api-Key on POST /api/v1/hooks/org.fleet.nzbbridge. Placeholder: `secret-token` Advanced (under More options). |
-| Hook URL path (read-only after save) (`hookPath`) | text | no | Does not include the secret — authenticate with the token header. Placeholder: `/api/v1/hooks/org.fleet.nzbbridge` Advanced (under More options). |
+| Webhook token (`webhookToken`) | text | no | Send as Authorization: Bearer or X-Api-Key on POST /api/v1/hooks/org.fleet.nzb2torrent. Placeholder: `secret-token` Advanced (under More options). |
+| Hook URL path (read-only after save) (`hookPath`) | text | no | Does not include the secret — authenticate with the token header. Placeholder: `/api/v1/hooks/org.fleet.nzb2torrent` Advanced (under More options). |
 | Auth header hint (read-only after save) (`hookAuthHint`) | text | no | Advanced (under More options). |
 | Announce URLs (`announceText`) | textarea | no | One tracker announce URL per line (required for mktorrent). |
 | Piece length (bytes, 0 = tool default) (`pieceLength`) | number | no | Advanced (under More options). |
@@ -68,10 +68,10 @@ Requires a running [Fleet](https://github.com/krate-apps/fleet) host (rTorrent v
 ### From the Official bucket
 
 1. Enable the **Fleet Official** bucket (`org.fleet.official`) if it is not already on.
-2. Open **Extensions** → find **`org.fleet.nzbbridge`** → Install.
+2. Open **Extensions** → find **`org.fleet.nzb2torrent`** → Install.
 3. Configure from the extension’s page / Configure UI.
 
-Listings live in [`fleet-official-bucket`](https://github.com/krate-apps/fleet-official-bucket) (`bucket/org.fleet.nzbbridge.json`).  
+Listings live in [`fleet-official-bucket`](https://github.com/krate-apps/fleet-official-bucket) (`bucket/org.fleet.nzb2torrent.json`).  
 `package.url` / `sha256` are filled when a GitHub Release asset is published.
 
 ### Local development
@@ -100,7 +100,7 @@ fleet-ext-nzbbridge/
 | Host | [krate-apps/fleet](https://github.com/krate-apps/fleet) |
 | Docs | [Create an extension](https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md) |
 | All extensions | [Catalogue](https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md) |
-| Bucket listing | [fleet-official-bucket/bucket/org.fleet.nzbbridge.json](https://github.com/krate-apps/fleet-official-bucket/blob/main/bucket/org.fleet.nzbbridge.json) |
+| Bucket listing | [fleet-official-bucket/bucket/org.fleet.nzb2torrent.json](https://github.com/krate-apps/fleet-official-bucket/blob/main/bucket/org.fleet.nzb2torrent.json) |
 | Manifest API | `>=1.0.0 <2.0.0` |
 
 ---

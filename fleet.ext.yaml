@@ -1,7 +1,7 @@
 schema: 1
-id: org.fleet.nzbbridge
-name: NZB Bridge
-description: Turn SABnzbd/NZBGet completed downloads into torrents and enqueue them via Fleet intake.
+id: org.fleet.nzb2torrent
+name: NZB to Torrent
+description: Conversion bridge only — turn SABnzbd/NZBGet completed downloads into torrents and enqueue them via Fleet intake (webhook → mktorrent → intake).
 version: 1.0.0
 api: ">=1.0.0 <2.0.0"
 engines:
@@ -21,5 +21,5 @@ frontend:
   entry: ui/extension.json
 backend:
   type: process
-  executable: bin/nzbbridge-worker
+  executable: bin/nzb2torrent-worker
   protocol: jsonrpc-2

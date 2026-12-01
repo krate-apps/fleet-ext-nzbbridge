@@ -1,7 +1,7 @@
 .PHONY: build test pack docs-config
 build:
 	mkdir -p bin
-	go build -trimpath -o bin/nzbbridge-worker ./cmd/nzbbridge-worker
+	go build -trimpath -o bin/nzb2torrent-worker ./cmd/nzbbridge-worker
 
 test:
 	go test ./...

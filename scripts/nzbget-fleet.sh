@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # NZBGet extension / notification script → Fleet NZB Bridge webhook.
 # Set in NZBGet (ScriptDir) and configure:
-#   FLEET_HOOK_URL    e.g. http://127.0.0.1:8080/api/v1/hooks/org.fleet.nzbbridge
+#   FLEET_HOOK_URL    e.g. http://127.0.0.1:8080/api/v1/hooks/org.fleet.nzb2torrent
 #   FLEET_HOOK_TOKEN  webhook token (sent as Authorization: Bearer)
 #
 # NZBGet exports NZBPP_* / NZBNP_* style variables depending on event.

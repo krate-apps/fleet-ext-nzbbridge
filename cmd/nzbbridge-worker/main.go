@@ -109,23 +109,40 @@ func main() {
 	}
 }
 
+var nzbbridgeMethodAliases = map[string]string{
+	"ext.nzbbridge.getSettings":  "ext.nzb2torrent.getSettings",
+	"ext.nzbbridge.saveSettings": "ext.nzb2torrent.saveSettings",
+	"ext.nzbbridge.rotateToken":  "ext.nzb2torrent.rotateToken",
+	"ext.nzbbridge.listJournal":  "ext.nzb2torrent.listJournal",
+	"ext.nzbbridge.clearJournal": "ext.nzb2torrent.clearJournal",
+	"ext.nzbbridge.ingest":       "ext.nzb2torrent.ingest",
+}
+
+func canonicalRPCMethod(method string) string {
+	if m, ok := nzbbridgeMethodAliases[method]; ok {
+		return m
+	}
+	return method
+}
+
 func handleRequest(req request) {
-	switch req.Method {
+	method := canonicalRPCMethod(req.Method)
+	switch method {
 	case "fleet.handshake", "fleet.ping", "ext.activate", "ext.deactivate", "ext.health", "ext.upgrade":
 		reply(req.ID, map[string]any{"ok": true})
 	case "fleet.shutdown":
 		reply(req.ID, map[string]any{"ok": true})
 		os.Exit(0)
-	case "ext.nzbbridge.getSettings":
+	case "ext.nzb2torrent.getSettings":
 		st, err := loadSettings()
 		if err != nil {
 			replyErr(req.ID, err.Error())
 			return
 		}
 		reply(req.ID, publicSettings(st))
-	case "ext.nzbbridge.saveSettings":
+	case "ext.nzb2torrent.saveSettings":
 		handleSave(req.ID, req.Params)
-	case "ext.nzbbridge.rotateToken":
+	case "ext.nzb2torrent.rotateToken":
 		st, err := loadSettings()
 		if err != nil {
 			replyErr(req.ID, err.Error())
@@ -137,20 +154,20 @@ func handleRequest(req request) {
 			return
 		}
 		reply(req.ID, publicSettings(st))
-	case "ext.nzbbridge.listJournal":
+	case "ext.nzb2torrent.listJournal":
 		list, err := loadJournal()
 		if err != nil {
 			replyErr(req.ID, err.Error())
 			return
 		}
 		reply(req.ID, map[string]any{"entries": list})
-	case "ext.nzbbridge.clearJournal":
+	case "ext.nzb2torrent.clearJournal":
 		if err := saveJournal(nil); err != nil {
 			replyErr(req.ID, err.Error())
 			return
 		}
 		reply(req.ID, map[string]any{"ok": true})
-	case "ext.nzbbridge.ingest":
+	case "ext.nzb2torrent.ingest":
 		res, err := handleIngest(req.Params)
 		if err != nil {
 			replyErr(req.ID, err.Error())
@@ -218,9 +235,9 @@ func handleIngest(params json.RawMessage) (map[string]any, error) {
 	}
 	if !st.Enabled {
 		_ = appendJournal(journalEntry{
-			Time: time.Now().UTC().Format(time.RFC3339), Source: "nzb", Outcome: "reject", Reason: "nzbbridge disabled",
+			Time: time.Now().UTC().Format(time.RFC3339), Source: "nzb", Outcome: "reject", Reason: "nzb2torrent disabled",
 		})
-		return map[string]any{"ok": false, "status": 400, "reason": "nzbbridge disabled"}, nil
+		return map[string]any{"ok": false, "status": 400, "reason": "nzb2torrent disabled"}, nil
 	}
 
 	info, err := parseNZBPayload(p.Body)
@@ -274,7 +291,7 @@ func handleIngest(params json.RawMessage) (map[string]any, error) {
 		"pieceLength": st.PieceLength,
 		"private":     st.Private,
 		"name":        info.Name,
-		"comment":     "fleet-nzbbridge:" + info.Source,
+		"comment":     "fleet-nzb2torrent:" + info.Source,
 		"outputName":  sanitizeOutputName(info.Name) + ".torrent",
 	})
 	if err != nil {
@@ -493,7 +510,7 @@ func publicSettings(st settings) map[string]any {
 		"gatewayId":        st.GatewayID,
 		"startOnAdd":       st.StartOnAdd,
 		"dryRun":           st.DryRun,
-		"hookPath":         "/api/v1/hooks/org.fleet.nzbbridge",
+		"hookPath":         "/api/v1/hooks/org.fleet.nzb2torrent",
 		"hookAuthHint":     "Send Authorization: Bearer <webhookToken> or X-Api-Key: <webhookToken>",
 	}
 }

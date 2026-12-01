@@ -1,128 +1,128 @@
 {
-  "schema": 1,
-  "extensionId": "org.fleet.nzbbridge",
+  "schema": 2,
+  "extensionId": "org.fleet.nzb2torrent",
   "pages": [
     {
-      "id": "nzbbridge",
-      "title": "NZB Bridge",
-      "route": "/ext/org.fleet.nzbbridge/nzbbridge"
+      "id": "nzb2torrent",
+      "title": "pages.nzb2torrent.title",
+      "route": "/ext/org.fleet.nzb2torrent/nzb2torrent"
     }
   ],
   "actions": [
     {
       "id": "rotate-token",
-      "label": "Rotate webhook token",
+      "label": "actions.rotate-token.label",
       "target": "global"
     },
     {
       "id": "list-journal",
-      "label": "Show journal",
+      "label": "actions.list-journal.label",
       "target": "global"
     },
     {
       "id": "clear-journal",
-      "label": "Clear journal",
+      "label": "actions.clear-journal.label",
       "target": "global",
       "danger": true
     }
   ],
   "panels": [
     {
-      "id": "nzbbridge",
-      "title": "NZB Bridge",
+      "id": "nzb2torrent",
+      "title": "panels.nzb2torrent.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
-      "id": "nzbbridge-settings",
-      "title": "NZB Bridge — webhook and mktorrent",
+      "id": "nzb2torrent-settings",
+      "title": "forms.nzb2torrent-settings.title",
       "fields": [
         {
           "name": "enabled",
-          "label": "Enabled",
+          "label": "forms.nzb2torrent-settings.fields.enabled.label",
           "kind": "boolean",
-          "help": "Master switch for this worker."
+          "help": "forms.nzb2torrent-settings.fields.enabled.help"
         },
         {
           "name": "webhookToken",
-          "label": "Webhook token",
+          "label": "forms.nzb2torrent-settings.fields.webhookToken.label",
           "kind": "text",
-          "placeholder": "secret-token",
-          "help": "Send as Authorization: Bearer or X-Api-Key on POST /api/v1/hooks/org.fleet.nzbbridge.",
+          "placeholder": "forms.nzb2torrent-settings.fields.webhookToken.placeholder",
+          "help": "forms.nzb2torrent-settings.fields.webhookToken.help",
           "advanced": true
         },
         {
           "name": "hookPath",
-          "label": "Hook URL path (read-only after save)",
+          "label": "forms.nzb2torrent-settings.fields.hookPath.label",
           "kind": "text",
-          "placeholder": "/api/v1/hooks/org.fleet.nzbbridge",
-          "help": "Does not include the secret — authenticate with the token header.",
+          "placeholder": "forms.nzb2torrent-settings.fields.hookPath.placeholder",
+          "help": "forms.nzb2torrent-settings.fields.hookPath.help",
           "advanced": true
         },
         {
           "name": "hookAuthHint",
-          "label": "Auth header hint (read-only after save)",
+          "label": "forms.nzb2torrent-settings.fields.hookAuthHint.label",
           "kind": "text",
           "advanced": true
         },
         {
           "name": "announceText",
-          "label": "Announce URLs",
+          "label": "forms.nzb2torrent-settings.fields.announceText.label",
           "kind": "textarea",
-          "help": "One tracker announce URL per line (required for mktorrent).",
+          "help": "forms.nzb2torrent-settings.fields.announceText.help",
           "rows": 4
         },
         {
           "name": "pieceLength",
-          "label": "Piece length (bytes, 0 = tool default)",
+          "label": "forms.nzb2torrent-settings.fields.pieceLength.label",
           "kind": "number",
           "advanced": true
         },
         {
           "name": "private",
-          "label": "Private torrent",
+          "label": "forms.nzb2torrent-settings.fields.private.label",
           "kind": "boolean",
           "advanced": true
         },
         {
           "name": "categoryMapsText",
-          "label": "Category maps",
+          "label": "forms.nzb2torrent-settings.fields.categoryMapsText.label",
           "kind": "textarea",
-          "help": "usenetCategory=fleetLabel, one per line.",
+          "help": "forms.nzb2torrent-settings.fields.categoryMapsText.help",
           "rows": 6,
           "advanced": true
         },
         {
           "name": "label",
-          "label": "Default Fleet label (when category unmapped)",
+          "label": "forms.nzb2torrent-settings.fields.label.label",
           "kind": "text",
           "advanced": true
         },
         {
           "name": "gatewayId",
-          "label": "Gateway ID override (empty = default client)",
+          "label": "forms.nzb2torrent-settings.fields.gatewayId.label",
           "kind": "text",
-          "help": "Registered client id (local-rtorrent, or a gateway id).",
-          "placeholder": "local-rtorrent",
+          "help": "forms.nzb2torrent-settings.fields.gatewayId.help",
+          "placeholder": "forms.nzb2torrent-settings.fields.gatewayId.placeholder",
           "advanced": true
         },
         {
           "name": "startOnAdd",
-          "label": "Start torrent on add",
+          "label": "forms.nzb2torrent-settings.fields.startOnAdd.label",
           "kind": "boolean",
           "advanced": true
         },
         {
           "name": "dryRun",
-          "label": "Dry run (journal only, no mktorrent/intake)",
+          "label": "forms.nzb2torrent-settings.fields.dryRun.label",
           "kind": "boolean",
           "advanced": true
         }
       ],
-      "loadMethod": "ext.nzbbridge.getSettings",
-      "submitMethod": "ext.nzbbridge.saveSettings",
-      "description": "Bridge SABnzbd/NZBGet completions into Fleet intake via path-guarded mktorrent."
+      "loadMethod": "ext.nzb2torrent.getSettings",
+      "submitMethod": "ext.nzb2torrent.saveSettings",
+      "description": "forms.nzb2torrent-settings.description"
     }
   ]
 }

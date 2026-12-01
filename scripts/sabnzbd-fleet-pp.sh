@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SABnzbd post-processing script → Fleet NZB Bridge webhook.
 # Configure in SABnzbd → Scripts, and set env (or edit defaults below):
-#   FLEET_HOOK_URL    e.g. http://127.0.0.1:8080/api/v1/hooks/org.fleet.nzbbridge
+#   FLEET_HOOK_URL    e.g. http://127.0.0.1:8080/api/v1/hooks/org.fleet.nzb2torrent
 #   FLEET_HOOK_TOKEN  webhook token (sent as Authorization: Bearer)
 #
 # SABnzbd passes: $1=final dir, $2=nzb name, $3=job name, $5=category (classic PP API).
